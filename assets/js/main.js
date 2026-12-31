@@ -555,3 +555,69 @@
     document.body.appendChild(whatsappLink);
   }
 })();
+
+
+/* Consistent related-page buttons and service navigation */
+(function () {
+  function applyNavigation() {
+    document.querySelectorAll('.internal-links .container').forEach(function (container) {
+      container.querySelectorAll('a[href]').forEach(function (link) {
+        link.classList.add('related-page-button');
+      });
+    });
+    if (window.location.pathname.split('/').includes('service-pages')) {
+      var back = document.querySelector('.service-page-back-float');
+      if (back) {
+        var icon = back.querySelector('i');
+        if (icon) icon.className = 'bi bi-arrow-right';
+      }
+    }
+    if (document.getElementById('ot-related-navigation-style')) return;
+    var style = document.createElement('style');
+    style.id = 'ot-related-navigation-style';
+    style.textContent = `
+      .internal-links .related-page-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 9px 14px !important;
+        margin: 5px 8px 5px 0 !important;
+        border: 1px solid rgba(255,255,255,.22);
+        border-radius: 8px;
+        background: #16161E;
+        color: #FF8585;
+        line-height: 1.4;
+        text-decoration: none !important;
+        vertical-align: middle;
+      }
+      .internal-links .related-page-button:hover,
+      .internal-links .related-page-button:focus-visible {
+        background: #242432;
+        border-color: #FF6F00;
+        color: #fff;
+      }
+      .internal-links .related-page-button:focus-visible {
+        outline: 3px solid #FF6F00;
+        outline-offset: 3px;
+      }
+      .service-page-back-float {
+        left: auto !important;
+        right: 18px !important;
+        bottom: 84px !important;
+      }
+      @media (max-width: 767.98px) {
+        .service-page-back-float {
+          right: 14px !important;
+          bottom: 76px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyNavigation);
+  } else {
+    applyNavigation();
+  }
+})();
