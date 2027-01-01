@@ -1,3 +1,113 @@
+/* Shared link clarity and service-page navigation */
+(function () {
+  const styleId = 'ot-link-accessibility-fixes';
+  if (!document.getElementById(styleId)) {
+    const style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = `
+      .portfolio-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .portfolio-card > .content {
+        flex: 1 1 auto;
+      }
+      .portfolio-card > p {
+        margin: auto 25px 25px !important;
+        padding-top: 16px;
+      }
+      .portfolio-card > p a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .service-page-back-float {
+        position: fixed !important;
+        left: 18px !important;
+        bottom: 18px !important;
+        z-index: 9998 !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 999px;
+        background: #16161E;
+        color: #FFFFFF;
+        box-shadow: 0 6px 18px rgba(0,0,0,.28);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .service-page-back-float:hover,
+      .service-page-back-float:focus-visible {
+        background: #292938;
+        border-color: #FF6F00;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+      }
+      .service-page-back-float:focus-visible,
+      .portfolio-card > p a:focus-visible {
+        outline: 3px solid #FF6F00;
+        outline-offset: 3px;
+      }
+      @media (max-width: 767.98px) {
+        .service-page-back-float {
+          left: 14px !important;
+          bottom: 14px !important;
+          min-height: 44px;
+          padding: 0 13px;
+          font-size: 13px;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  const isServiceDetailPage = window.location.pathname.split('/').includes('service-pages');
+  if (!isServiceDetailPage) return;
+
+  if (!document.querySelector('.service-page-back-float')) {
+    const backLink = document.createElement('a');
+    backLink.className = 'service-page-back-float';
+    backLink.href = '../services.html';
+    backLink.setAttribute('aria-label', 'Back to the main Services page');
+    backLink.title = 'Back to Services';
+
+    const backIcon = document.createElement('i');
+    backIcon.className = 'bi bi-arrow-left';
+    backIcon.setAttribute('aria-hidden', 'true');
+
+    const backText = document.createElement('span');
+    backText.textContent = 'Back to Services';
+
+    backLink.append(backIcon, backText);
+    document.body.appendChild(backLink);
+  }
+
+  if (!document.querySelector('a.whatsapp-float')) {
+    const whatsappLink = document.createElement('a');
+    whatsappLink.className = 'whatsapp-float service-page-whatsapp';
+    whatsappLink.href = 'https://wa.me/260779955346';
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener';
+    whatsappLink.setAttribute('aria-label', 'Contact Otrava Technologies on WhatsApp');
+    whatsappLink.title = 'Chat with Otrava Technologies on WhatsApp';
+
+    const whatsappIcon = document.createElement('i');
+    whatsappIcon.className = 'bi bi-whatsapp';
+    whatsappIcon.setAttribute('aria-hidden', 'true');
+
+    whatsappLink.appendChild(whatsappIcon);
+    document.body.appendChild(whatsappLink);
+  }
+})();
+
 /**
 * Template Name: EasyFolio
 * Template URL: https://bootstrapmade.com/easyfolio-bootstrap-portfolio-template/
@@ -416,114 +526,4 @@
     ]
   });
 
-})();
-
-/* Shared link clarity and service-page navigation */
-(function () {
-  const styleId = 'ot-link-accessibility-fixes';
-  if (!document.getElementById(styleId)) {
-    const style = document.createElement('style');
-    style.id = styleId;
-    style.textContent = `
-      .portfolio-card {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      }
-      .portfolio-card > .content {
-        flex: 1 1 auto;
-      }
-      .portfolio-card > p {
-        margin: auto 25px 25px !important;
-        padding-top: 16px;
-      }
-      .portfolio-card > p a {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .service-page-back-float {
-        position: fixed !important;
-        left: 18px !important;
-        bottom: 18px !important;
-        z-index: 9998 !important;
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        min-height: 48px;
-        padding: 0 16px;
-        border: 1px solid rgba(255,255,255,.18);
-        border-radius: 999px;
-        background: #16161E;
-        color: #FFFFFF;
-        box-shadow: 0 6px 18px rgba(0,0,0,.28);
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1;
-        text-decoration: none;
-        transition: background .2s ease, border-color .2s ease, transform .2s ease;
-      }
-      .service-page-back-float:hover,
-      .service-page-back-float:focus-visible {
-        background: #292938;
-        border-color: #FF6F00;
-        color: #FFFFFF;
-        transform: translateY(-2px);
-      }
-      .service-page-back-float:focus-visible,
-      .portfolio-card > p a:focus-visible {
-        outline: 3px solid #FF6F00;
-        outline-offset: 3px;
-      }
-      @media (max-width: 767.98px) {
-        .service-page-back-float {
-          left: 14px !important;
-          bottom: 14px !important;
-          min-height: 44px;
-          padding: 0 13px;
-          font-size: 13px;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  const isServiceDetailPage = window.location.pathname.split('/').includes('service-pages');
-  if (!isServiceDetailPage) return;
-
-  if (!document.querySelector('.service-page-back-float')) {
-    const backLink = document.createElement('a');
-    backLink.className = 'service-page-back-float';
-    backLink.href = '../services.html';
-    backLink.setAttribute('aria-label', 'Back to the main Services page');
-    backLink.title = 'Back to Services';
-
-    const backIcon = document.createElement('i');
-    backIcon.className = 'bi bi-arrow-left';
-    backIcon.setAttribute('aria-hidden', 'true');
-
-    const backText = document.createElement('span');
-    backText.textContent = 'Back to Services';
-
-    backLink.append(backIcon, backText);
-    document.body.appendChild(backLink);
-  }
-
-  if (!document.querySelector('a.whatsapp-float')) {
-    const whatsappLink = document.createElement('a');
-    whatsappLink.className = 'whatsapp-float service-page-whatsapp';
-    whatsappLink.href = 'https://wa.me/260779955346';
-    whatsappLink.target = '_blank';
-    whatsappLink.rel = 'noopener';
-    whatsappLink.setAttribute('aria-label', 'Contact Otrava Technologies on WhatsApp');
-    whatsappLink.title = 'Chat with Otrava Technologies on WhatsApp';
-
-    const whatsappIcon = document.createElement('i');
-    whatsappIcon.className = 'bi bi-whatsapp';
-    whatsappIcon.setAttribute('aria-hidden', 'true');
-
-    whatsappLink.appendChild(whatsappIcon);
-    document.body.appendChild(whatsappLink);
-  }
 })();
