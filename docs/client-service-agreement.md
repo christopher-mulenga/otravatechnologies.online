@@ -1,9 +1,13 @@
 # Client service agreement (template)
-Between Otrava Technologies ([PLACEHOLDER: legal name, PACRA no.], Libala Stage 3, Lusaka) and [PLACEHOLDER: client, address, ID/registration].
+Between Otrava Technologies, 46 Kaze Street, Libala Stage 3, Lusaka, Zambia, and the client identified below.
 
-1. **Services:** [PLACEHOLDER: scope, deliverables, exclusions]. Changes must be agreed in writing.
-2. **Time:** [PLACEHOLDER: dates]. Delays in client input extend dates reasonably.
-3. **Price:** ZMW [PLACEHOLDER]; deposit [PLACEHOLDER]; balance due [PLACEHOLDER].
+Client name: ____________________
+Client address: ____________________
+Client ID/registration (where required): ____________________
+
+1. **Services:** Scope, deliverables and exclusions: ____________________. Changes must be agreed in writing.
+2. **Time:** ____________________. Delays in client input extend dates reasonably.
+3. **Price:** ZMW ____________________; deposit ____________________; balance due ____________________.
 4. **Acceptance:** client reviews within [7] days and lists defects; silence does not remove statutory rights.
 5. **Defects:** Otrava corrects defects reported within [30] days at no charge.
 6. **Intellectual property:** on full payment Otrava assigns to the client the copyright in bespoke deliverables; this signed clause is the written assignment. Otrava's existing tools are licensed for use with the deliverables; third-party items keep their licences.
