@@ -527,39 +527,3 @@
     document.body.appendChild(whatsappLink);
   }
 })();
-
-
-/* Consistent related-page buttons and service navigation */
-(function () {
-  function applyNavigation() {
-    if (window.location.pathname.split('/').includes('service-pages')) {
-      var back = document.querySelector('.service-page-back-float');
-      if (back) {
-        var icon = back.querySelector('i');
-        if (icon) icon.className = 'bi bi-arrow-right';
-      }
-    }
-    if (document.getElementById('ot-related-navigation-style')) return;
-    var style = document.createElement('style');
-    style.id = 'ot-related-navigation-style';
-    style.textContent = `
-      .service-page-back-float {
-        left: auto !important;
-        right: 18px !important;
-        bottom: 84px !important;
-      }
-      @media (max-width: 767.98px) {
-        .service-page-back-float {
-          right: 14px !important;
-          bottom: 76px !important;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyNavigation);
-  } else {
-    applyNavigation();
-  }
-})();
