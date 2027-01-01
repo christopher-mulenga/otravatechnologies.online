@@ -2159,86 +2159,56 @@ section,
   box-shadow: 0 6px 18px rgba(0,0,0,.22) !important;
   text-decoration: none !important;
 }
-I couldn’t publish the live edit because the site-file environment became unavailable while preparing the update.
 
-The exact stylesheet is:
-
-```text
-assets/css/main.css
-```
-
-Add this at the end of the file:
-
-```css
-/* Reduce image height on mobile */
-@media (max-width: 767.98px) {
-  .hero .hero-image img {
-    max-height: 260px;
-    width: 100%;
-    object-fit: cover;
-  }
-
-  .portfolio .portfolio-card .portfolio-image {
-    aspect-ratio: 16 / 8;
-  }
-
-  .portfolio .portfolio-card .portfolio-image img {
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .content-section img,
-  .about-page img {
-    max-height: 240px;
-    width: 100%;
-    object-fit: cover;
-  }
-}
-```
-
-This reduces the tall mobile hero, portfolio, and content images while keeping them responsive.
-
-/* Internal navigation links: individual boxes across all main pages */
-.internal-links .container > p:last-child {
+/* Standardised Explore / related-page links across all main pages */
+.internal-links .container > p:last-of-type {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 24px;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 1.25rem;
   margin-bottom: 0;
 }
-.internal-links .container > p:last-child a {
+
+.internal-links .container > p:last-of-type a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  border: 1px solid rgba(255, 133, 133, .45);
-  border-radius: 10px;
-  background: #171722;
-  color: #f7f7fb;
+  min-height: 42px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 8px;
+  background: #16161E;
+  color: #FF8585;
+  line-height: 1.4;
   text-decoration: none;
-  font-weight: 600;
-  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
-.internal-links .container > p:last-child a:hover,
-.internal-links .container > p:last-child a:focus-visible {
-  background: #2a2030;
-  border-color: #ff8585;
-  color: #fff;
-  transform: translateY(-2px);
+
+.internal-links .container > p:last-of-type a:hover,
+.internal-links .container > p:last-of-type a:focus-visible {
+  background: #242432;
+  border-color: #FF6F00;
+  color: #FFFFFF;
 }
-.internal-links .container > p:last-child a:focus-visible {
-  outline: 2px solid #ff8585;
+
+.internal-links .container > p:last-of-type a:focus-visible {
+  outline: 3px solid #FF6F00;
   outline-offset: 3px;
 }
+
 @media (max-width: 575.98px) {
-  .internal-links .container > p:last-child {
-    flex-direction: column;
+  .internal-links .container > p:last-of-type {
     align-items: stretch;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .internal-links .container > p:last-child a {
-    transition: none;
+  .internal-links .container > p:last-of-type a {
+    justify-content: center;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .internal-links .container > p:last-of-type a {
+    transition: none;
+  }
+}
