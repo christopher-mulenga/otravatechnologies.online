@@ -35,8 +35,7 @@
     object-position: center;
   }
 
-  /* Photographs and ordinary content images: preserve the full image. */
-  .about-visual img,
+  /* Other content images retain their natural proportions on mobile. */
   .profile-photo,
   .content-section img.article-image,
   .content-section img.content-image,
@@ -72,6 +71,22 @@
   .gallery-item, .gallery-grid, .portfolio-grid {
     overflow: hidden;
   }
+
+  /* Keep the homepage About image filling its outlined 4:3 frame. */
+  .about-visual {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 4 / 3;
+  }
+  .about-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 </style>
 
@@ -90,8 +105,20 @@
     object-position: center 45%;
   }
 
-  /* Full mockup and code visuals: preserve the complete image and proportions. */
-  img[src$="iwantthisimages.png"],
+  /* Keep the homepage About visual filling its responsive frame. */
+  img[src$="iwantthisimages.png"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    margin-inline: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Other coding visuals retain their full proportions. */
   img[src$="coding.png"] {
     display: block;
     width: 100%;
