@@ -1,5 +1,5 @@
 # Data subject request procedure
-Handler: [PLACEHOLDER]. Applies to access, correction, erasure, objection, restriction, portability and consent withdrawal.
+Handler: Christopher Mulenga, Otrava Technologies. Applies to access, correction, erasure, objection, restriction, portability and consent withdrawal.
 
 1. Log the date, channel and request.
 2. Acknowledge within 3 working days.
