@@ -2214,7 +2214,7 @@ This reduces the tall mobile hero, portfolio, and content images while keeping t
   border: 1px solid rgba(255, 133, 133, .45);
   border-radius: 10px;
   background: #171722;
-  color: #f7f7fb;
+  color: var(--accent-color);
   text-decoration: none;
   font-weight: 600;
   transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
@@ -2242,19 +2242,3 @@ This reduces the tall mobile hero, portfolio, and content images while keeping t
   }
 }
 
-
-/* Main navigation: muted by default, white on hover or keyboard focus. */
-#header .navmenu > ul > li > a {
-  color: #AAB5C0;
-}
-#header .navmenu > ul > li > a.active {
-  color: var(--accent-color);
-}
-#header .navmenu > ul > li > a:hover,
-#header .navmenu > ul > li > a:focus-visible {
-  color: #FFFFFF;
-}
-#header .navmenu > ul > li > a:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 2px;
-}
