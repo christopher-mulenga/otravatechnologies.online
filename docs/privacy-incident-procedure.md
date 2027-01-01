@@ -1,5 +1,5 @@
 # Privacy incident procedure
-Lead: [PLACEHOLDER]. Backup: [PLACEHOLDER].
+Lead: Christopher Mulenga. Backup: not yet designated.
 
 1. **At once:** report to the lead; record the time discovered.
 2. **Contain:** isolate accounts or devices, reset passwords, revoke keys; preserve evidence.
@@ -10,4 +10,4 @@ Lead: [PLACEHOLDER]. Backup: [PLACEHOLDER].
 7. Fix the cause and review.
 
 Record: what and when, data and people affected, effects, actions, notifications sent and evidence.
-ODPC reporting channel: [PLACEHOLDER: verify and keep current].
+ODPC reporting channel: Verify the current official Office of the Data Protection Commissioner reporting channel before submission..
