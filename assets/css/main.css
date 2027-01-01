@@ -2202,7 +2202,7 @@ This reduces the tall mobile hero, portfolio, and content images while keeping t
 .internal-links .container > p:last-child {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 6px;
   margin-top: 24px;
   margin-bottom: 0;
 }
@@ -2214,7 +2214,7 @@ This reduces the tall mobile hero, portfolio, and content images while keeping t
   border: 1px solid rgba(255, 133, 133, .45);
   border-radius: 10px;
   background: #171722;
-  color: var(--accent-color);
+  color: #f7f7fb;
   text-decoration: none;
   font-weight: 600;
   transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
