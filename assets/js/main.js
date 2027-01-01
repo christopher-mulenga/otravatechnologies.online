@@ -425,33 +425,6 @@
     const style = document.createElement('style');
     style.id = styleId;
     style.textContent = `
-      .internal-links .container > p:last-of-type {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px 14px;
-        margin-top: 1.25rem;
-      }
-      .internal-links .container > p:last-of-type a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 42px;
-        margin: 0;
-        padding: 9px 14px;
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 8px;
-        background: #16161E;
-        color: #FF8585;
-        line-height: 1.4;
-        text-decoration: none;
-        transition: background .2s ease, border-color .2s ease, color .2s ease;
-      }
-      .internal-links .container > p:last-of-type a:hover,
-      .internal-links .container > p:last-of-type a:focus-visible {
-        background: #242432;
-        border-color: #FF6F00;
-        color: #FFFFFF;
-      }
       .portfolio-card {
         display: flex;
         flex-direction: column;
@@ -499,7 +472,6 @@
         transform: translateY(-2px);
       }
       .service-page-back-float:focus-visible,
-      .internal-links a:focus-visible,
       .portfolio-card > p a:focus-visible {
         outline: 3px solid #FF6F00;
         outline-offset: 3px;
@@ -560,11 +532,6 @@
 /* Consistent related-page buttons and service navigation */
 (function () {
   function applyNavigation() {
-    document.querySelectorAll('.internal-links .container').forEach(function (container) {
-      container.querySelectorAll('a[href]').forEach(function (link) {
-        link.classList.add('related-page-button');
-      });
-    });
     if (window.location.pathname.split('/').includes('service-pages')) {
       var back = document.querySelector('.service-page-back-float');
       if (back) {
@@ -576,31 +543,6 @@
     var style = document.createElement('style');
     style.id = 'ot-related-navigation-style';
     style.textContent = `
-      .internal-links .related-page-button {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        padding: 9px 14px !important;
-        margin: 5px 8px 5px 0 !important;
-        border: 1px solid rgba(255,255,255,.22);
-        border-radius: 8px;
-        background: #16161E;
-        color: #FF8585;
-        line-height: 1.4;
-        text-decoration: none !important;
-        vertical-align: middle;
-      }
-      .internal-links .related-page-button:hover,
-      .internal-links .related-page-button:focus-visible {
-        background: #242432;
-        border-color: #FF6F00;
-        color: #fff;
-      }
-      .internal-links .related-page-button:focus-visible {
-        outline: 3px solid #FF6F00;
-        outline-offset: 3px;
-      }
       .service-page-back-float {
         left: auto !important;
         right: 18px !important;
