@@ -1,4 +1,8 @@
+# robots.txt for Otrava Technologies
+# Public website content is available to search engines and AI crawlers.
+
 User-agent: *
 Allow: /
 
+# XML Sitemap
 Sitemap: https://otravatechnologies.online/sitemap.xml
