@@ -2125,7 +2125,7 @@ section,
 
 /* Shared mobile layout foundation */
 @media (max-width: 767.98px) {
-  html, body { max-width: 100%; overflow-x: hidden; }
+  html, body { max-width: 100%; overflow-x: clip; }
   .container, .container-fluid { width: 100%; max-width: 100%; padding-left: 16px; padding-right: 16px; }
   .section, .content-section { padding-left: 16px !important; padding-right: 16px !important; }
   .section > .container, .content-section > .container { padding-left: 0; padding-right: 0; }
@@ -2213,12 +2213,3 @@ section,
   }
 }
 
-
-/* Keep the mobile site header accessible while scrolling. */
-@media (max-width: 1199px) {
-  .header.sticky-top {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-  }
-}
