@@ -72,24 +72,6 @@
   const isServiceDetailPage = window.location.pathname.split('/').includes('service-pages');
   if (!isServiceDetailPage) return;
 
-  if (!document.querySelector('.service-page-back-float')) {
-    const backLink = document.createElement('a');
-    backLink.className = 'service-page-back-float';
-    backLink.href = '../services.html';
-    backLink.setAttribute('aria-label', 'Back to the main Services page');
-    backLink.title = 'Back to Services';
-
-    const backIcon = document.createElement('i');
-    backIcon.className = 'bi bi-arrow-left';
-    backIcon.setAttribute('aria-hidden', 'true');
-
-    const backText = document.createElement('span');
-    backText.textContent = 'Back to Services';
-
-    backLink.append(backIcon, backText);
-    document.body.appendChild(backLink);
-  }
-
   if (!document.querySelector('a.whatsapp-float')) {
     const whatsappLink = document.createElement('a');
     whatsappLink.className = 'whatsapp-float service-page-whatsapp';

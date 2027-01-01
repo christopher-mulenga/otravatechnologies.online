@@ -2213,3 +2213,9 @@ section,
   }
 }
 
+
+/* Static, crawlable service navigation */
+.service-page-back-float { position: fixed; left: 18px; bottom: 18px; z-index: 9998; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 16px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: #16161E; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none; }
+.service-page-back-float:hover, .service-page-back-float:focus-visible { background: #292938; color: #fff; border-color: #FF6F00; }
+.service-page-back-float:focus-visible { outline: 3px solid #FF6F00; outline-offset: 3px; }
+@media (max-width: 767.98px) { .service-page-back-float { left: 14px; bottom: 14px; min-height: 44px; padding: 0 13px; font-size: 13px; } }
