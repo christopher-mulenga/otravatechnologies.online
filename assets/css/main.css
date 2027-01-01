@@ -2197,3 +2197,47 @@ Add this at the end of the file:
 ```
 
 This reduces the tall mobile hero, portfolio, and content images while keeping them responsive.
+
+/* Internal navigation links: individual boxes across all main pages */
+.internal-links .container > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+.internal-links .container > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 133, 133, .45);
+  border-radius: 10px;
+  background: #171722;
+  color: #f7f7fb;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.internal-links .container > p:last-child a:hover,
+.internal-links .container > p:last-child a:focus-visible {
+  background: #2a2030;
+  border-color: #ff8585;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.internal-links .container > p:last-child a:focus-visible {
+  outline: 2px solid #ff8585;
+  outline-offset: 3px;
+}
+@media (max-width: 575.98px) {
+  .internal-links .container > p:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .internal-links .container > p:last-child a {
+    transition: none;
+  }
+}
