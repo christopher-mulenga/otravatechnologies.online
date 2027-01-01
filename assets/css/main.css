@@ -2212,3 +2212,13 @@ section,
     transition: none;
   }
 }
+
+
+/* Keep the mobile site header accessible while scrolling. */
+@media (max-width: 1199px) {
+  .header.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+  }
+}
