@@ -2221,3 +2221,13 @@ section,
 .service-page-back-float:hover, .service-page-back-float:focus-visible { background: #292938; color: #fff; border-color: #FF6F00; }
 .service-page-back-float:focus-visible { outline: 3px solid #FF6F00; outline-offset: 3px; }
 @media (max-width: 767.98px) { .service-page-back-float { left: 14px; bottom: 14px; min-height: 44px; padding: 0 13px; font-size: 13px; } }
+
+/* Keep navigation visible on mobile, even when a page has overflow rules. */
+@media (max-width: 1199px) {
+  #header { position: fixed; top: 0; left: 0; right: 0; width: 100%; }
+  body { padding-top: var(--mobile-header-height, 90px); }
+  #header .navmenu { flex-shrink: 0; }
+  #header .mobile-nav-toggle { display: block; }
+  body.mobile-nav-active #header .navmenu { position: fixed; inset: 0; }
+  body.mobile-nav-active #header .navmenu > ul { max-height: calc(100dvh - 80px); }
+}

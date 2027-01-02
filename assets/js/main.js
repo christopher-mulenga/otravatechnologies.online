@@ -1,3 +1,13 @@
+/* Keep the mobile header available while scrolling, including on long pages. */
+(function () {
+  const header = document.getElementById('header');
+  if (!header) return;
+  const update = () => document.documentElement.style.setProperty('--mobile-header-height', header.offsetHeight + 'px');
+  update();
+  window.addEventListener('resize', update);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(header);
+})();
+
 /* Shared link clarity and service-page navigation */
 (function () {
   const styleId = 'ot-link-accessibility-fixes';
@@ -319,33 +329,34 @@
    */
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   const navmenuList = document.querySelector('#navmenu > ul');
-  const companyProfilePath = 'assets/Otrava_Technologies_Company_Profile_document.pdf';
+  const sitePrefix = window.location.pathname.split('/').includes('service-pages') ? '../' : '';
+  const companyProfilePath = sitePrefix + 'assets/Otrava_Technologies_Company_Profile_document.pdf';
 
   if (navmenuList && currentPage !== 'portfolio.html') {
     const activeClass = (page) => currentPage === page ? ' class="active" aria-current="page"' : '';
     navmenuList.innerHTML = `
-      <li><a href="index.html"${activeClass('index.html')}>Home</a></li>
-      <li class="dropdown"><a href="about.html"${activeClass('about.html')}>About Us <i class="bi bi-chevron-down toggle-dropdown"></i></a><ul>
-        <li><a href="about.html">About Otrava</a></li>
-        <li><a href="profile.html">Founder Profile</a></li>
-        <li><a href="about.html">Business Credentials</a></li>
+      <li><a href="${sitePrefix}index.html"${activeClass('index.html')}>Home</a></li>
+      <li class="dropdown"><a href="${sitePrefix}about.html"${activeClass('about.html')}>About Us <i class="bi bi-chevron-down toggle-dropdown"></i></a><ul>
+        <li><a href="${sitePrefix}about.html">About Otrava</a></li>
+        <li><a href="${sitePrefix}profile.html">Founder Profile</a></li>
+        <li><a href="${sitePrefix}about.html">Business Credentials</a></li>
       </ul></li>
-      <li class="dropdown"><a href="services.html"${activeClass('services.html')}>Services <i class="bi bi-chevron-down toggle-dropdown"></i></a><ul>
-        <li><a href="services.html">Creative Design &amp; Branding</a></li>
-        <li><a href="services.html">Web Design &amp; Digital Solutions</a></li>
-        <li><a href="services.html">IT Support &amp; Technical Services</a></li>
-        <li><a href="services.html">Networking &amp; Security Systems</a></li>
-        <li><a href="services.html">ICT Training &amp; Education</a></li>
-        <li><a href="services.html">Assistive Technology &amp; Accessibility</a></li>
-        <li><a href="services.html">Data &amp; Document Solutions</a></li>
-        <li><a href="services.html">Business &amp; IT Consulting</a></li>
-        <li><a href="services.html">Business Software &amp; Digital Systems</a></li>
+      <li class="dropdown"><a href="${sitePrefix}services.html"${activeClass('services.html')}>Services <i class="bi bi-chevron-down toggle-dropdown"></i></a><ul>
+        <li><a href="${sitePrefix}services.html">Creative Design &amp; Branding</a></li>
+        <li><a href="${sitePrefix}services.html">Web Design &amp; Digital Solutions</a></li>
+        <li><a href="${sitePrefix}services.html">IT Support &amp; Technical Services</a></li>
+        <li><a href="${sitePrefix}services.html">Networking &amp; Security Systems</a></li>
+        <li><a href="${sitePrefix}services.html">ICT Training &amp; Education</a></li>
+        <li><a href="${sitePrefix}services.html">Assistive Technology &amp; Accessibility</a></li>
+        <li><a href="${sitePrefix}services.html">Data &amp; Document Solutions</a></li>
+        <li><a href="${sitePrefix}services.html">Business &amp; IT Consulting</a></li>
+        <li><a href="${sitePrefix}services.html">Business Software &amp; Digital Systems</a></li>
       </ul></li>
-      <li><a href="portfolio.html"${activeClass('portfolio.html')}>Portfolio</a></li>
-      <li><a href="profile.html"${activeClass('profile.html')}>Founder Profile</a></li>
-      <li><a href="clients.html"${activeClass('clients.html')}>Partners &amp; Clients</a></li>
+      <li><a href="${sitePrefix}portfolio.html"${activeClass('portfolio.html')}>Portfolio</a></li>
+      <li><a href="${sitePrefix}profile.html"${activeClass('profile.html')}>Founder Profile</a></li>
+      <li><a href="${sitePrefix}clients.html"${activeClass('clients.html')}>Partners &amp; Clients</a></li>
       <li><a href="${companyProfilePath}" download>Company Profile</a></li>
-      <li><a href="contact.html"${activeClass('contact.html')}>Contact Us</a></li>`;
+      <li><a href="${sitePrefix}contact.html"${activeClass('contact.html')}>Contact Us</a></li>`;
 
     navmenuList.querySelectorAll('.toggle-dropdown').forEach(toggle => {
       toggle.addEventListener('click', function(event) {
@@ -396,7 +407,7 @@
       if (!existingHrefs.has(href)) {
         const item = document.createElement('li');
         const link = document.createElement('a');
-        link.href = href;
+        link.href = href === companyProfilePath ? href : sitePrefix + href;
         if (href === companyProfilePath) link.download = '';
         link.textContent = label;
         item.appendChild(link);
@@ -442,7 +453,9 @@
       description: 'Contact Otrava Technologies in Lusaka for a quotation or enquiry about ICT, web, design, support, networking, training, accessibility, and digital systems.'
     }
   };
-  const seo = seoByPage[currentPage] || seoByPage['index.html'];
+  // Keep the static, page-specific SEO metadata on service and legal pages.
+  if (!seoByPage[currentPage]) return;
+  const seo = seoByPage[currentPage];
   const canonicalUrl = `https://otravatechnologies.online/${currentPage === 'index.html' ? '' : currentPage}`;
   document.title = seo.title;
 
