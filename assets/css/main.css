@@ -2155,8 +2155,8 @@ section,
   text-decoration: none !important;
 }
 
-/* Standardised Explore / related-page links across all main pages */
-.internal-links .container > p:last-of-type {
+/* Shared Explore-link component and portfolio-card actions */
+.explore-link-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2165,49 +2165,74 @@ section,
   margin-bottom: 0;
 }
 
-.internal-links .container > p:last-of-type a {
+.explore-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   min-height: 42px;
   margin: 0;
   padding: 9px 14px;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 8px;
   background: #16161E;
-  color: #FF8585;
+  color: #FF4C4C;
+  font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-.internal-links .container > p:last-of-type a:hover,
-.internal-links .container > p:last-of-type a:focus-visible {
+.explore-link:hover {
   background: #242432;
   border-color: #FF6F00;
   color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
-.internal-links .container > p:last-of-type a:focus-visible {
+.explore-link:focus-visible {
   outline: 3px solid #FF6F00;
   outline-offset: 3px;
 }
 
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.portfolio-card > .content {
+  flex: 1 1 auto;
+}
+
+.portfolio-card-actions {
+  margin-top: auto;
+  padding: 16px 25px 25px;
+}
+
+.portfolio-card-actions .explore-link {
+  max-width: 100%;
+}
+
 @media (max-width: 575.98px) {
-  .internal-links .container > p:last-of-type {
+  .explore-link-list {
     align-items: stretch;
   }
-  .internal-links .container > p:last-of-type a {
+
+  .explore-link-list .explore-link {
     justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .internal-links .container > p:last-of-type a {
+  .explore-link {
     transition: none;
   }
-}
 
+  .explore-link:hover {
+    transform: none;
+  }
+}
 
 /* Static, crawlable service navigation */
 .service-page-back-float { position: fixed; left: 18px; bottom: 18px; z-index: 9998; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 16px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: #16161E; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none; }
