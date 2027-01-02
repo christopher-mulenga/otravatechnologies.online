@@ -187,9 +187,37 @@
   }
 
   /**
+   * Apply a consistent domino-style reveal to repeated cards in grid layouts.
+   * Each card receives a short, progressive delay in its visual DOM order.
+   */
+  function applyCardStagger() {
+    const cardGrids = document.querySelectorAll(
+      '[class*="grid"], [class*="Grid"]'
+    );
+
+    cardGrids.forEach((grid) => {
+      const cards = Array.from(grid.children).filter((child) =>
+        child.matches('article, .card, [class*="-card"], [class*="-item"]')
+      );
+
+      if (cards.length < 2) return;
+
+      cards.forEach((card, index) => {
+        if (!card.hasAttribute('data-aos')) {
+          card.setAttribute('data-aos', 'fade-up');
+        }
+
+        card.setAttribute('data-aos-delay', String(index * 50));
+      });
+    });
+  }
+
+  /**
    * Animation on scroll function and init
    */
   function aosInit() {
+    applyCardStagger();
+
     AOS.init({
       duration: 600,
       easing: 'ease-in-out',
