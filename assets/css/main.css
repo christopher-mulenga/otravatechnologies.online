@@ -649,14 +649,7 @@ h6 {
   bottom: 15px;
 }
 
-/*--------------------------------------------------------------
-# Disable aos animation delay on mobile devices
---------------------------------------------------------------*/
-@media screen and (max-width: 768px) {
-  [data-aos-delay] {
-    transition-delay: 0 !important;
-  }
-}
+/* Staggered card reveal delays remain active on mobile and desktop. */
 
 /*--------------------------------------------------------------
 # Global Page Titles & Breadcrumbs
