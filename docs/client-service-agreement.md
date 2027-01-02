@@ -1,4 +1,4 @@
-# Client service agreement (template)
+# Client service agreement
 Between Otrava Technologies, 46 Kaze Street, Libala Stage 3, Lusaka, Zambia, and the client identified below.
 
 Client name: ____________________
